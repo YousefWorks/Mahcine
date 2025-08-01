@@ -28,8 +28,10 @@
     <link rel="stylesheet" href="{{ asset('assets/css/meanmenu.min.css') }}">
     <!-- main style -->
     <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}">
-    <!-- responsive -->
-    <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">
+    	<!-- responsive -->
+	<link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">
+	<!-- custom -->
+	<link rel="stylesheet" href="{{ asset('assets/css/custom.css') }}">
 
 </head>
 <body>
@@ -129,6 +131,14 @@
     <!-- end search area -->
 
     <!-- Main Content -->
+    @if(session('success'))
+        <div class="container mt-3">
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        </div>
+    @endif
+    
     @yield('content')
 
     <!-- footer -->
